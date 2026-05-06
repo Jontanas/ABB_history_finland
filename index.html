@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>50 Years at OY</title>
+    
+    <!-- Fonte do Google parecida com a da imagem -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f0f0f0; /* Cor de fundo cinza claro */
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden; /* Esconde a barra de rolagem */
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        /* --- CONTEÚDO CENTRAL (TEXTO E BOTÕES) --- */
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 10; /* Fica acima das imagens */
+            width: 100%;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: #222;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .title {
+            font-size: 7rem;
+            font-weight: 800;
+            line-height: 1.1;
+            color: #222;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-explore {
+            background-color: transparent;
+            border: 2px solid #000;
+            color: #000;
+        }
+
+        .btn-explore:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .btn-start {
+            background-color: #ff0000;
+            border: 2px solid #ff0000;
+            color: #fff;
+        }
+
+        .btn-start:hover {
+            background-color: #cc0000;
+            border-color: #cc0000;
+        }
+
+        /* --- IMAGENS DE FUNDO (PARALLAX) --- */
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; /* Fica atrás do texto */
+            pointer-events: none; /* Impede que as imagens bloqueiem os cliques nos botões */
+        }
+
+        .parallax-item {
+            position: absolute;
+            /* Estilo para dar um ar de "foto solta" */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            background-color: #fff; /* Fundo branco caso a imagem tenha transparência */
+        }
+
+        /* Responsividade básica para o texto */
+        @media (max-width: 768px) {
+            .title { font-size: 4rem; }
+            .subtitle { font-size: 0.9rem; }
+            .buttons-container { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Camada das imagens em movimento -->
+    <div class="parallax-bg" id="parallax-container">
+        <!-- 
+            data-speed: Controla a velocidade (maior = mais rápido)
+            data-y: Posição vertical da imagem na tela (em %)
+            data-x: Posição inicial horizontal (em vw - viewport width)
+        -->
+        <img src="https://via.placeholder.com/250x150?text=Imagem+1" class="parallax-item" style="width: 250px;" data-speed="0.05" data-y="5" data-x="10">
+        <img src="https://via.placeholder.com/300x200?text=Diagrama" class="parallax-item" style="width: 300px;" data-speed="0.08" data-y="10" data-x="60">
+        <img src="https://via.placeholder.com/150x300?text=Rack" class="parallax-item" style="width: 150px;" data-speed="0.03" data-y="20" data-x="25">
+        <img src="https://via.placeholder.com/150x150?text=Device" class="parallax-item" style="width: 150px;" data-speed="0.06" data-y="60" data-x="5">
+        <img src="https://via.placeholder.com/250x200?text=Pessoa+Mesa" class="parallax-item" style="width: 250px;" data-speed="0.04" data-y="70" data-x="35">
+        <img src="https://via.placeholder.com/200x250?text=Painel" class="parallax-item" style="width: 200px;" data-speed="0.07" data-y="65" data-x="75">
+        <img src="https://via.placeholder.com/300x150?text=Mapa" class="parallax-item" style="width: 300px;" data-speed="0.05" data-y="85" data-x="50">
+    </div>
+
+    <!-- Camada do texto e botões -->
+    <div class="hero-content">
+        <h3 class="subtitle">Looking back, moving forward:</h3>
+        <h1 class="title">50 Years at<br>OY</h1>
+        <div class="buttons-container">
+            <button class="btn-explore">Explore freely</button>
+            <button class="btn-start">Start from the begining</button>
+        </div>
+    </div>
+
+    <!-- Script para o movimento horizontal contínuo -->
+    <script>
+        const parallaxItems = document.querySelectorAll('.parallax-item');
+
+        // Inicializa as posições verticais (Y) e horizontais (X)
+        parallaxItems.forEach(item => {
+            const yPos = item.getAttribute('data-y');
+            const xPos = parseFloat(item.getAttribute('data-x'));
+            
+            item.style.top = `${yPos}%`;
+            item.style.left = `${xPos}vw`;
+        });
+
+        function animateParallax() {
+            parallaxItems.forEach(item => {
+                let currentX = parseFloat(item.getAttribute('data-x'));
+                const speed = parseFloat(item.getAttribute('data-speed'));
+
+                // Move a imagem para a esquerda
+                currentX -= speed;
+
+                // Se a imagem sair da tela pela esquerda, ela volta para o lado direito
+                // Usamos -20vw como margem de segurança para ela sumir completamente antes de voltar
+                if (currentX < -30) {
+                    currentX = 110; 
+                }
+
+                // Atualiza o atributo e a posição visual
+                item.setAttribute('data-x', currentX);
+                item.style.transform = `translateX(${currentX}vw)`;
+            });
+
+            // Cria o loop de animação suave
+            requestAnimationFrame(animateParallax);
+        }
+
+        // Inicia a animação
+        animateParallax();
+    </script>
+
+</body>
+</html>
